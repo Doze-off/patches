@@ -1,0 +1,40 @@
+From 90d6c29664991063b2fea501ae7a693d05a570ab Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sun, 29 Nov 2026 03:45:43 +0000
+Subject: [PATCH 2/2] sepolicy: Allow system_server to add app_data_backup
+ service
+ 
+AppDataBackupService publishes the app_data_backup service, which was
+falling back to default_android_service because the service_contexts
+mapping was missing. This caused a SELinux denial and a system_server
+crash loop (bootloop).
+
+---
+ common/private/service_contexts | 2 ++
+ common/private/system_server.te | 3 +++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/common/private/service_contexts b/common/private/service_contexts
+index 96e7bfa..e0971f7 100644
+--- a/common/private/service_contexts
++++ b/common/private/service_contexts
+@@ -27,3 +27,5 @@ theme_engine                                  u:object_r:theme_engine_service:s0
+ 
+ # Game space
+ game_space                                u:object_r:game_space_service:s0
++
++app_data_backup                         u:object_r:app_data_backup_service:s0
+diff --git a/common/private/system_server.te b/common/private/system_server.te
+index 0200129..e8660de 100644
+--- a/common/private/system_server.te
++++ b/common/private/system_server.te
+@@ -57,3 +57,6 @@ allow system_server ax_sandbox_vault_file:file create_file_perms;
+ 
+ # Stage the Play Integrity props that bionic serves to DroidGuard
+ set_prop(system_server, pif_prop)
++
++
++allow system_server app_data_backup_service:service_manager add;
+-- 
+2.43.0
+
