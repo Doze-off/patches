@@ -1,0 +1,51 @@
+From 1f0388d53831f85406787e522eecbcbb6d5a9d98 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sun, 29 Nov 2026 05:09:39 +0000
+Subject: [PATCH 4/4] Smart5gService: Repair POWER masks missing LTE and
+ ENABLE_2G masks missing LTE
+
+---
+ .../com/android/server/Smart5gService.java    | 27 ++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/services/core/java/com/android/server/Smart5gService.java b/services/core/java/com/android/server/Smart5gService.java
+index ab4930e28..b672ae4ff 100644
+--- a/services/core/java/com/android/server/Smart5gService.java
++++ b/services/core/java/com/android/server/Smart5gService.java
+@@ -262,7 +262,32 @@ public class Smart5gService extends SystemService {
+             if (supportedNrBitmask == 0) continue;
+             long allowedNetworkTypes = tm.getAllowedNetworkTypesForReason(
+                     ALLOWED_NETWORK_TYPES_REASON_POWER);
+-            final boolean is5gAllowed = (allowedNetworkTypes & supportedNrBitmask) != 0;
++
++            // Repair stale restriction masks that exclude LTE/LTE_CA. The effective
++            // network mask is the intersection of all reasons, so POWER and
++            // ENABLE_2G must never be the reason why LTE is unavailable.
++            final long lteBitmask = TelephonyManager.NETWORK_TYPE_BITMASK_LTE
++                    | TelephonyManager.NETWORK_TYPE_BITMASK_LTE_CA;
++
++            if ((allowedNetworkTypes & lteBitmask) != lteBitmask) {
++                allowedNetworkTypes |= lteBitmask;
++                tm.setAllowedNetworkTypesForReason(
++                        ALLOWED_NETWORK_TYPES_REASON_POWER, allowedNetworkTypes);
++            }
++
++            long enable2gNetworkTypes = tm.getAllowedNetworkTypesForReason(
++                    TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_ENABLE_2G);
++
++            if ((enable2gNetworkTypes & lteBitmask) != lteBitmask) {
++                enable2gNetworkTypes |= lteBitmask;
++                tm.setAllowedNetworkTypesForReason(
++                        TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_ENABLE_2G,
++                        enable2gNetworkTypes);
++            }
++
++            final boolean is5gAllowed =
++                    (allowedNetworkTypes & supportedNrBitmask) != 0;
++
+             final boolean shouldDisable = shouldDisable5g(subId);
+             dlog("update: subId=" + subId + " is5gAllowed=" + is5gAllowed + " shouldDisable="
+                     + shouldDisable);
+-- 
+2.43.0
+
