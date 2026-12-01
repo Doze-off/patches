@@ -1,0 +1,47 @@
+From 7128f9dd0492a691bf1e985d05d984ad6489ced3 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Tue, 1 Dec 2026 07:12:57 +0000
+Subject: [PATCH] Launcher3: Implement onIslandTargetChanged in TISBinder
+
+The IOverviewProxy interface now requires onIslandTargetChanged,
+but TISBinder does not implement it, causing a Kotlin build error.
+
+Add an empty override to satisfy the interface without changing
+Launcher behavior.
+
+on vanilla build on evox
+
+Change-Id: Ief141486f03620bfa84ade858114f1826011246e
+---
+ .../com/android/quickstep/sysuiconnection/TISBinder.kt    | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/quickstep/src/com/android/quickstep/sysuiconnection/TISBinder.kt b/quickstep/src/com/android/quickstep/sysuiconnection/TISBinder.kt
+index e7be1c571b..477ed55a58 100644
+--- a/quickstep/src/com/android/quickstep/sysuiconnection/TISBinder.kt
++++ b/quickstep/src/com/android/quickstep/sysuiconnection/TISBinder.kt
+@@ -60,6 +60,7 @@ import java.util.concurrent.Executor
+ import javax.inject.Inject
+ import javax.inject.Named
+ import javax.inject.Provider
++import android.graphics.Rect
+ 
+ /** Local ILauncherProxy implementation with some methods for local components */
+ private const val TAG = "TISBinder"
+@@ -84,6 +85,13 @@ internal constructor(
+         cleanupTasks.addTask(uiExecutor) { state = null }
+     }
+ 
++    override fun onIslandTargetChanged(
++        p0: Array<out String?>?,
++        p1: Rect?,
++        p2: Int
++    ) {
++    }
++
+     @BinderThread
+     override fun onInitialize(bundle: Bundle) =
+         uiExecutor.execute {
+-- 
+2.43.0
+
