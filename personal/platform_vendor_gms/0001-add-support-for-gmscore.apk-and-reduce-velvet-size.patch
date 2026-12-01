@@ -1,0 +1,99 @@
+From cc36f4655eb766b3f1915d9b7bb41d55c697f85f Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Tue, 1 Dec 2026 07:25:20 +0000
+Subject: [PATCH] add support for gmscore.apk and reduce velvet size
+
+---
+ gms_mini.mk                                   | 21 +++++--------------
+ .../privileged_apps/Velvet/Velvet.apk         |  4 ++--
+ 2 files changed, 7 insertions(+), 18 deletions(-)
+
+diff --git a/gms_mini.mk b/gms_mini.mk
+index 28aa0f0..b2bf2fd 100644
+--- a/gms_mini.mk
++++ b/gms_mini.mk
+@@ -31,12 +31,9 @@ endif
+ 
+ # product/app
+ PRODUCT_PACKAGES += \
+-    CalculatorGooglePrebuilt_85011599 \
+-    CalendarGooglePrebuilt \
++    AiIconsPrebuilt_20260121 \
+     Chrome \
+     Chrome-Stub \
+-    GoogleContacts \
+-    GoogleTTS \
+     LatinIMEGooglePrebuilt \
+     LocationHistoryPrebuilt \
+     MarkupGoogle_v2 \
+@@ -56,12 +53,6 @@ PRODUCT_PACKAGES += \
+     PixelWallpapers2026
+ endif
+ 
+-TARGET_INCLUDE_STOCK_ARCORE ?= false
+-ifeq ($(TARGET_INCLUDE_STOCK_ARCORE),true)
+-PRODUCT_PACKAGES += \
+-    arcore
+-endif
+-
+ # product/priv-app
+ PRODUCT_PACKAGES += \
+     AndroidAutoStubPrebuilt \
+@@ -71,17 +62,14 @@ PRODUCT_PACKAGES += \
+     DeviceIntelligenceNetworkPrebuiltAstrea \
+     DevicePersonalizationPrebuiltPixel2020 \
+     FilesPrebuilt \
+-    GoogleDialer \
+-    GoogleRestorePrebuilt-v1054408 \
++    GoogleRestorePrebuilt-v1068888 \
+     KidsSupervisionStub \
+     OdadPrebuilt \
+     PartnerSetupPrebuilt \
+     Phonesky \
+-    PrebuiltBugle \
+     PrebuiltDeskClockGoogle_76060331 \
+     PrebuiltPixelCoreServices \
+     SettingsIntelligenceGooglePrebuilt \
+-    SetupWizardPrebuilt_cd1a \
+     TurboPrebuilt \
+     Velvet \
+     VerifierPrebuiltClassic \
+@@ -92,7 +80,7 @@ PRODUCT_PACKAGES += \
+     SCONE-v77459
+ endif
+ 
+-ifneq ($(filter flame coral redfin oriole raven panther cheetah lynx felix shiba husky akita tokay caiman komodo tegu frankel blazer mustang rango stallion cubs grizzly kodiak yogi, $(LINEAGE_BUILD)),)
++ifneq ($(filter flame coral redfin oriole raven panther cheetah lynx felix shiba husky akita tokay caiman komodo tegu frankel blazer mustang rango stallion, $(LINEAGE_BUILD)),)
+ PRODUCT_PACKAGES += \
+     DreamlinerDreamsPrebuilt_100894 \
+     DreamlinerPrebuilt_22000020 \
+@@ -121,7 +109,7 @@ PRODUCT_PACKAGES += \
+     GoogleServicesFramework \
+     MoseyApp \
+     NexusLauncherRelease \
+-    SetupWizardPixelPrebuilt_cd1a \
++    SetupWizardPixelPrebuilt_versioned \
+     WallpaperPickerGoogleRelease
+ 
+ # PrebuiltGmsCore
+@@ -137,6 +125,7 @@ PRODUCT_PACKAGES += \
+     AndroidPlatformServices \
+     MlkitBarcodeUIPrebuilt \
+     SpoonPcPrebuilt \
++    GmsCore \
+     TfliteDynamitePrebuilt \
+     VisionBarcodePrebuilt
+ 
+diff --git a/product/packages/privileged_apps/Velvet/Velvet.apk b/product/packages/privileged_apps/Velvet/Velvet.apk
+index b9d9a99..9efdd6f 100644
+--- a/product/packages/privileged_apps/Velvet/Velvet.apk
++++ b/product/packages/privileged_apps/Velvet/Velvet.apk
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:f5be98498c17be11c6afebba7004a4d1339d86505499b2a442695429e1ba0e4c
+-size 367900543
++oid sha256:92e721e358f4622967f7a0a11296e2b3c76746829f6a51a5b5b53308eb33bb7a
++size 740236
+-- 
+2.43.0
+
