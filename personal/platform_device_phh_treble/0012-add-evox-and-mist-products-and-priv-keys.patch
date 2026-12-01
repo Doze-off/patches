@@ -1,0 +1,137 @@
+From fb75fd9b7357aa3fbaa5bbe04675086c50146e45 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Tue, 1 Dec 2026 08:16:26 +0000
+Subject: [PATCH 12/12] add evox and mist products and priv-keys
+
+---
+ base.mk     |  2 ++
+ evox.mk     | 25 +++++++++++++++++++++++++
+ evox_gsi.mk | 20 ++++++++++++++++++++
+ mist.mk     | 18 ++++++++++++++++++
+ mist_gsi.mk | 20 ++++++++++++++++++++
+ 5 files changed, 85 insertions(+)
+ create mode 100644 evox.mk
+ create mode 100644 evox_gsi.mk
+ create mode 100644 mist.mk
+ create mode 100644 mist_gsi.mk
+
+diff --git a/base.mk b/base.mk
+index 4029105..da45a89 100644
+--- a/base.mk
++++ b/base.mk
+@@ -285,3 +285,5 @@ PRODUCT_PACKAGES += \
+     com.google.android.gsf.login
+ 
+ $(call inherit-product, device/phh/treble/flags.mk)
++
++-include vendor/dozeoff-priv/keys/keys.mk
+diff --git a/evox.mk b/evox.mk
+new file mode 100644
+index 0000000..daeb721
+--- /dev/null
++++ b/evox.mk
+@@ -0,0 +1,25 @@
++$(call inherit-product, vendor/lineage/config/common.mk)
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigSoong.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigLineage.mk)
++$(call inherit-product, device/lineage/sepolicy/common/sepolicy.mk)
++-include vendor/lineage/build/core/config.mk
++
++TARGET_BOOT_ANIMATION_RES := 720
++TARGET_SCREEN_WIDTH := 1080
++TARGET_SCREEN_HEIGHT := 1920
++
++EVO_BUILD_TYPE := Unofficial
++BUILD_BCR := true
++TARGET_DISABLE_EPPE := true
++TARGET_SUPPORT_BOOT_ANIMATIONS := false
++
++TARGET_HAS_UDFPS := false
++
++# Face Unlock
++TARGET_FACE_UNLOCK_SUPPORTED := true
++TARGET_PREBUILT_BCR := true
++BYPASS_CHARGE_SUPPORTED := false
++TORCH_STR_SUPPORTED := false
++PERF_ANIM_OVERRIDE := false
++TARGET_ENABLES_IMS_OVERRIDES := false
+diff --git a/evox_gsi.mk b/evox_gsi.mk
+new file mode 100644
+index 0000000..27269fc
+--- /dev/null
++++ b/evox_gsi.mk
+@@ -0,0 +1,20 @@
++TARGET_GAPPS_ARCH := arm64
++include build/make/target/product/aosp_arm64.mk
++$(call inherit-product, device/phh/treble/base.mk)
++$(call inherit-product, device/phh/treble/evox.mk)
++
++PRODUCT_NAME := evox_gsi
++PRODUCT_DEVICE := tdgsi_arm64_ab
++PRODUCT_BRAND := google
++PRODUCT_SYSTEM_BRAND := google
++PRODUCT_MANUFACTURER := google
++PRODUCT_SYSTEM_MANUFACTURER := google
++
++PRODUCT_MODEL := Evolution X GSI TrebleDroid
++LINEAGE_BUILD := GSI-Dozeoff
++
++# Overwrite the inherited "emulator" characteristics
++PRODUCT_CHARACTERISTICS := device
++
++WITH_GMS := true
++TARGET_USES_MINI_GAPPS := true
+diff --git a/mist.mk b/mist.mk
+new file mode 100644
+index 0000000..072e09b
+--- /dev/null
++++ b/mist.mk
+@@ -0,0 +1,18 @@
++$(call inherit-product, vendor/lineage/config/common.mk)
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigSoong.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigLineage.mk)
++$(call inherit-product, device/lineage/sepolicy/common/sepolicy.mk)
++-include vendor/lineage/build/core/config.mk
++
++TARGET_BOOT_ANIMATION_RES := 720
++TARGET_DISABLE_EPPE := true
++TARGET_HAS_UDFPS := false
++
++MISTOS_MAINTAINER := Doze-off
++MIST_BUILD_TYPE := OFFICIAL
++
++TARGET_SUPPORTS_QUICK_TAP := true
++WITH_PIXEL_LAUNCHER := true
++TARGET_DEFAULT_PIXEL_LAUNCHER := false
++
+diff --git a/mist_gsi.mk b/mist_gsi.mk
+new file mode 100644
+index 0000000..08f3ffa
+--- /dev/null
++++ b/mist_gsi.mk
+@@ -0,0 +1,20 @@
++TARGET_GAPPS_ARCH := arm64
++include build/make/target/product/aosp_arm64.mk
++$(call inherit-product, device/phh/treble/base.mk)
++$(call inherit-product, device/phh/treble/mist.mk)
++
++PRODUCT_NAME := mist_gsi
++PRODUCT_DEVICE := tdgsi_arm64_ab
++PRODUCT_BRAND := google
++PRODUCT_SYSTEM_BRAND := google
++PRODUCT_MANUFACTURER := google
++PRODUCT_SYSTEM_MANUFACTURER := google
++
++PRODUCT_MODEL := Mist-OS GSI TrebleDroid
++LINEAGE_BUILD := GSI-Dozeoff
++
++# Overwrite the inherited "emulator" characteristics
++PRODUCT_CHARACTERISTICS := device
++WITH_GMS := true
++TARGET_USES_MINI_GAPPS := true
++
+-- 
+2.43.0
+
