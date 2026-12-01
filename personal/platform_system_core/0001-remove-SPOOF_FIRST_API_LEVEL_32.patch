@@ -1,0 +1,89 @@
+From d3af9502375b8670ea79387626dd06a0044c6aaf Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Tue, 1 Dec 2026 01:02:22 +0000
+Subject: [PATCH] remove SPOOF_FIRST_API_LEVEL_32
+
+---
+ init/property_service.cpp | 47 +++++----------------------------------
+ 1 file changed, 6 insertions(+), 41 deletions(-)
+
+diff --git a/init/property_service.cpp b/init/property_service.cpp
+index fe03f62..cd71d6f 100644
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -1274,15 +1274,10 @@ static void SetSafetyNetProps() {
+         {"oplusboot.verifiedbootstate", "green"},
+         {"ro.oem_unlock_supported", "0"},
+         {"ro.crypto.state", "encrypted"},
++        {"ro.boot.flash.locked", "1"},
+         {"ro.is_ever_orange", "0"},
+         {"ro.secureboot.devicelock", "1"},
+-        {"ro.secureboot.lockstate", "locked"},
+-        {"ro.boot.selinux", "enforcing"},
+-        {"ro.build.selinux", "1"},
+-        {"ro.build.selinux.enforce", "1"},
+-#ifdef SPOOF_FIRST_API_LEVEL_32
+-        {"ro.product.first_api_level", "32"}
+-#endif
++        {"ro.secureboot.lockstate", "locked"}
+     };
+ 
+     for (const auto& [name, value] : props) {
+@@ -1296,50 +1291,20 @@ static void SetSafetyNetProps() {
+     }
+ }
+ 
+-static std::string GenerateFallbackDigest() {
+-    std::string seed = android::base::GetProperty("ro.build.id", "unknown") + "-" +
+-                       android::base::GetProperty("ro.build.version.incremental", "unknown") + "-vbmeta";
+-    
+-    std::string result;
+-    std::hash<std::string> hasher;
+-    for (int i = 0; i < 8; i++) {
+-        uint32_t h = static_cast<uint32_t>(hasher(seed + std::to_string(i)));
+-        char buf[9];
+-        snprintf(buf, sizeof(buf), "%08x", h);
+-        result += buf;
+-    }
+-    return result;
+-}
+-
+ void LoadVbMetaOverrides() {
+     uint32_t res;
+     std::string error;
+     std::string vbmeta_size = GetVbmetaSize();
+-    
+-    if (vbmeta_size.empty()) {
+-        vbmeta_size = "4096";
+-    }
+-
+-    std::string vbmeta_size_prop = android::base::GetProperty("ro.boot.vbmeta.size", "");
+-    if (vbmeta_size_prop.empty()) {
++    if (!vbmeta_size.empty()) {
+         res = PropertySetNoSocket("ro.boot.vbmeta.size", vbmeta_size, &error);
+         if (res == PROP_SUCCESS) {
+             LOG(INFO) << "GetVbmetaSize: Property 'ro.boot.vbmeta.size' set successfully to '" << vbmeta_size << "'";
+         } else {
+             LOG(ERROR) << "GetVbmetaSize: Failed to set property 'ro.boot.vbmeta.size' to '" << vbmeta_size
+-                       << "': err=" << res << " (" << error << ")";
+-        }
+-    }
+-
+-    std::string vbmeta_digest = android::base::GetProperty("ro.boot.vbmeta.digest", "");
+-    if (vbmeta_digest.empty()) {
+-        std::string fallback_digest = GenerateFallbackDigest();
+-        res = PropertySetNoSocket("ro.boot.vbmeta.digest", fallback_digest, &error);
+-        if (res == PROP_SUCCESS) {
+-            LOG(INFO) << "GetVbmetaDigest: Property 'ro.boot.vbmeta.digest' set successfully to dynamic fallback value '" << fallback_digest << "'";
+-        } else {
+-            LOG(ERROR) << "GetVbmetaDigest: Failed to set property 'ro.boot.vbmeta.digest' to fallback value: " << error;
++            << "': err=" << res << " (" << error << ")";
+         }
++    } else {
++        LOG(INFO) << "GetVbmetaSize: Failed to get vbmeta size";
+     }
+ }
+ 
+-- 
+2.43.0
+
