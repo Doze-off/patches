@@ -1,0 +1,123 @@
+From f16298f20debd2666c97574a040175c0a43b3867 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Mon, 30 Nov 2026 21:54:37 +0000
+Subject: [PATCH 4/4] fix apis in android.bp
+
+---
+ Android.bp | 37 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index e65fcc5..380d361 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -109,12 +109,18 @@ phony {
+         "plat_sepolicy_genfs_202704.cil",
+         "plat_service_contexts",
+         "secilc",
++        "plat_28.0.cil",
++        "plat_29.0.cil",
++        "plat_30.0.cil",
+         "plat_31.0.cil",
+         "plat_32.0.cil",
+         "plat_33.0.cil",
+         "plat_34.0.cil",
+         "plat_202404.cil",
+         "plat_202504.cil",
++        "28.0.compat.cil",
++        "29.0.compat.cil",
++        "30.0.compat.cil",
+         "31.0.compat.cil",
+         "32.0.compat.cil",
+         "33.0.compat.cil",
+@@ -1081,6 +1087,9 @@ phony {
+         "system_ext_sepolicy.cil",
+     ] + [
+         //"ifdef HAS_SYSTEM_EXT_SEPOLICY" check included in .cil
++        "system_ext_28.0.cil",
++        "system_ext_29.0.cil",
++        "system_ext_30.0.cil",
+         "system_ext_31.0.cil",
+         "system_ext_32.0.cil",
+         "system_ext_33.0.cil",
+@@ -1119,6 +1128,9 @@ phony {
+         "system_ext_service_contexts_test",
+         "system_ext_mac_permissions.xml",
+         "system_ext_bug_map",
++        "system_ext_28.0.compat.cil",
++        "system_ext_29.0.compat.cil",
++        "system_ext_30.0.compat.cil",
+         "system_ext_31.0.compat.cil",
+         "system_ext_32.0.compat.cil",
+         "system_ext_33.0.compat.cil",
+@@ -1153,6 +1165,9 @@ phony {
+         "product_mapping_file",
+         "product_sepolicy.cil",
+         // "ifdef HAS_PRODUCT_PUBLIC_SEPOLICY" check included in .cil
++        "product_28.0.cil",
++        "product_29.0.cil",
++        "product_30.0.cil",
+         "product_31.0.cil",
+         "product_32.0.cil",
+         "product_33.0.cil",
+@@ -1265,6 +1280,9 @@ phony {
+ phony {
+     name: "selinux_policy_system",
+     required: [
++        "28.0.compat.cil",
++        "29.0.compat.cil",
++        "30.0.compat.cil",
+         "31.0.compat.cil",
+         "32.0.compat.cil",
+         "33.0.compat.cil",
+@@ -1273,6 +1291,9 @@ phony {
+         "202504.compat.cil",
+         "build_sepolicy",
+         "fuzzer_bindings_test",
++        "plat_28.0.cil",
++        "plat_29.0.cil",
++        "plat_30.0.cil",
+         "plat_31.0.cil",
+         "plat_32.0.cil",
+         "plat_33.0.cil",
+@@ -1281,6 +1302,7 @@ phony {
+         "plat_202504.cil",
+         "plat_bug_map",
+         "plat_file_contexts",
++        "plat_file_contexts_data_test",
+         "plat_file_contexts_test",
+         "plat_hwservice_contexts",
+         "plat_hwservice_contexts_test",
+@@ -1330,6 +1352,15 @@ phony {
+             "sepolicy_compat_test",
+             "sepolicy_test",
+             "sepolicy_dev_type_test",
++            "treble_sepolicy_tests_28.0",
++            "treble_sepolicy_tests_29.0",
++            "treble_sepolicy_tests_30.0",
++            "treble_sepolicy_tests_31.0",
++            "treble_sepolicy_tests_32.0",
++            "treble_sepolicy_tests_33.0",
++            "treble_sepolicy_tests_34.0",
++            "treble_sepolicy_tests_202404",
++            "treble_sepolicy_tests_202504",
+         ],
+     }) + select((
+         soong_config_variable("ANDROID", "PLATFORM_SEPOLICY_VERSION"),
+@@ -1340,9 +1371,11 @@ phony {
+         ("202504", true, true): [],
+         ("202604", true, true): [],
+         (default, true, true): [],
+-        (default, default, default): [],
++        (default, default, default): [
++            "treble_sepolicy_tests_202604",
++        ],
+     }) + select(soong_config_variable("ANDROID", "RELEASE_BOARD_API_LEVEL_FROZEN"), {
+-        true: [],
++        true: ["se_freeze_test"],
+         default: [],
+     }) + select(release_flag("RELEASE_AVF_ENABLE_VM_TO_TEE_SERVICES_ALLOWLIST"), {
+         true: ["plat_tee_service_contexts"],
+-- 
+2.43.0
+
