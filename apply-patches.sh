@@ -25,6 +25,73 @@ personal_restless="$source/patches/personal-restless"
 personal="$source/patches/personal"
 
 # =========================================================
+# REMOVENDO PACKAGES/MODULES/VIRTUALIZATION
+# REMOVING PACKAGES/MODULES/VIRTUALIZATION
+# =========================================================
+
+printf "\n### REMOVENDO PACKAGES/MODULES/VIRTUALIZATION / REMOVING PACKAGES/MODULES/VIRTUALIZATION ###\n"
+
+virtualization="$source/packages/modules/Virtualization"
+manifest="$source/.repo/manifests/default.xml"
+aiseal_api="$source/prebuilts/sdk/37.0/system/api/android-non-updatable.txt"
+
+# Remove o diretório do projeto, se existir
+# Remove the project directory, if it exists
+if [ -d "$virtualization" ]; then
+    rm -rf -- "$virtualization"
+    printf "### REMOVIDO / REMOVED: %s ###\n" "$virtualization"
+else
+    printf "### DIRETÓRIO JÁ INEXISTENTE / DIRECTORY ALREADY ABSENT: %s ###\n" "$virtualization"
+fi
+
+# Remove a linha do projeto do manifest
+# Remove the project line from the manifest
+if [ -f "$manifest" ]; then
+    if grep -q 'path="packages/modules/Virtualization"' "$manifest"; then
+        sed -i '/path="packages\/modules\/Virtualization"/d' "$manifest"
+        printf "### LINHA REMOVIDA DO MANIFEST / LINE REMOVED FROM MANIFEST: %s ###\n" "$manifest"
+    else
+        printf "### LINHA JÁ AUSENTE NO MANIFEST / LINE ALREADY ABSENT IN MANIFEST ###\n"
+    fi
+else
+    printf "### MANIFEST NÃO ENCONTRADO / MANIFEST NOT FOUND: %s ###\n" "$manifest"
+fi
+
+# Remove o bloco android.aiseal do arquivo de API
+# Remove the android.aiseal block from the API file
+if [ -f "$aiseal_api" ]; then
+    if grep -q '^package android.aiseal {' "$aiseal_api"; then
+        awk '
+            BEGIN {
+                remove = 0
+            }
+
+            /^package android\.aiseal \{/ {
+                remove = 1
+                next
+            }
+
+            remove == 1 && /^\}/ {
+                remove = 0
+                next
+            }
+
+            remove == 0 {
+                print
+            }
+        ' "$aiseal_api" > "$aiseal_api.tmp"
+
+        mv -- "$aiseal_api.tmp" "$aiseal_api"
+
+        printf "### BLOCO REMOVIDO / BLOCK REMOVED: android.aiseal ###\n"
+    else
+        printf "### BLOCO JÁ AUSENTE / BLOCK ALREADY ABSENT: android.aiseal ###\n"
+    fi
+else
+    printf "### ARQUIVO DE API NÃO ENCONTRADO / API FILE NOT FOUND: %s ###\n" "$aiseal_api"
+fi
+
+# =========================================================
 # FUNÇÃO PARA RESOLVER O DIRETÓRIO DA ÁRVORE
 # FUNCTION TO RESOLVE THE TREE DIRECTORY
 # =========================================================
