@@ -1,0 +1,91 @@
+From 13a1546814b67ff46d4bc3f3ed8a490a4cbd14d5 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sat, 5 Dec 2026 21:19:11 +0000
+Subject: [PATCH 13/13] add crdroid product and edit flags.mk
+
+---
+ crdroid.mk     | 19 +++++++++++++++++++
+ crdroid_gsi.mk | 19 +++++++++++++++++++
+ flags.mk       |  1 +
+ system.prop    |  2 ++
+ 4 files changed, 41 insertions(+)
+ create mode 100644 crdroid.mk
+ create mode 100644 crdroid_gsi.mk
+
+diff --git a/crdroid.mk b/crdroid.mk
+new file mode 100644
+index 0000000..fee25b3
+--- /dev/null
++++ b/crdroid.mk
+@@ -0,0 +1,19 @@
++$(call inherit-product, vendor/lineage/config/common.mk)
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigSoong.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigLineage.mk)
++$(call inherit-product, device/lineage/sepolicy/common/sepolicy.mk)
++-include vendor/lineage/build/core/config.mk
++
++TARGET_BOOT_ANIMATION_RES := 720
++TARGET_SCREEN_WIDTH := 1080
++TARGET_SCREEN_HEIGHT := 1920
++
++BUILD_BCR := true
++TARGET_DISABLE_EPPE := true
++TARGET_SUPPORT_BOOT_ANIMATIONS := false
++
++TARGET_HAS_UDFPS := false
++
++# Face Unlock
++TARGET_FACE_UNLOCK_SUPPORTED := true
+diff --git a/crdroid_gsi.mk b/crdroid_gsi.mk
+new file mode 100644
+index 0000000..1b2bcdd
+--- /dev/null
++++ b/crdroid_gsi.mk
+@@ -0,0 +1,19 @@
++TARGET_GAPPS_ARCH := arm64
++include build/make/target/product/aosp_arm64.mk
++$(call inherit-product, device/phh/treble/base.mk)
++$(call inherit-product, device/phh/treble/crdroid.mk)
++
++PRODUCT_NAME := crdroid_gsi
++PRODUCT_DEVICE := tdgsi_arm64_ab
++PRODUCT_BRAND := google
++PRODUCT_SYSTEM_BRAND := google
++PRODUCT_MANUFACTURER := google
++PRODUCT_SYSTEM_MANUFACTURER := google
++
++PRODUCT_MODEL := CrDroid GSI TrebleDroid
++LINEAGE_BUILD := GSI-Dozeoff
++
++# Overwrite the inherited "emulator" characteristics
++PRODUCT_CHARACTERISTICS := device
++
++BUILD_GAPPS := false
+diff --git a/flags.mk b/flags.mk
+index a218d24..eb3704d 100644
+--- a/flags.mk
++++ b/flags.mk
+@@ -1,5 +1,6 @@
+ # Disables compression for APEX modules in the product.
+ PRODUCT_COMPRESSED_APEX := false
++WITH_DEXPREOPT := false
+ 
+ # Enables insecure ADB (root ADB access without authentication, depending on build configuration).
+ WITH_ADB_INSECURE := true
+diff --git a/system.prop b/system.prop
+index af2c8ed..c09eb51 100644
+--- a/system.prop
++++ b/system.prop
+@@ -3,6 +3,8 @@
+ ro.sys.sdcardfs=0
+ persist.sys.overlay.nightmode=true
+ 
++ro.adb.secure=0
++
+ #Disable debugging strict mode toasts
+ persist.sys.strictmode.disable=true
+ persist.sys.phh.mainkeys=0
+-- 
+2.43.0
+
