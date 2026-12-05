@@ -1,0 +1,48 @@
+From 74af05fb68e7c629bff9dd42bc914370867aba0f Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sat, 5 Dec 2026 15:55:15 +0000
+Subject: [PATCH 35/35] fix lines logs
+
+---
+ .../com/android/server/display/LocalDisplayAdapter.java   | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/services/core/java/com/android/server/display/LocalDisplayAdapter.java b/services/core/java/com/android/server/display/LocalDisplayAdapter.java
+index 16d6f5f98..106caad9e 100644
+--- a/services/core/java/com/android/server/display/LocalDisplayAdapter.java
++++ b/services/core/java/com/android/server/display/LocalDisplayAdapter.java
+@@ -204,6 +204,8 @@ final class LocalDisplayAdapter extends DisplayAdapter {
+     }
+ 
+     private final class LocalDisplayDevice extends DisplayDevice {
++        private Object samsungSysinput = null;
++        private boolean triedSamsungHal = false;
+         private final long mPhysicalDisplayId;
+         private final SparseArray<DisplayModeRecord> mSupportedModes = new SparseArray<>();
+         private final ArrayList<Integer> mSupportedColorModes = new ArrayList<>();
+@@ -1024,11 +1026,11 @@ final class LocalDisplayAdapter extends DisplayAdapter {
+                                                     "/sys/class/sec/tsp/cmd_result");
+                                     fis.read(new byte[64]);
+                                     fis.close();
+-                                    Log.d("PHH", "Sent check_connection to "
++                                    Slog.d("PHH", "Sent check_connection to "
+                                             + "sec/tsp/cmd (sysinput HAL unavailable)");
+                                 }
+                             } catch (Throwable t) {
+-                                Log.d("PHH", "Failed to poke sec/tsp/cmd", t);
++                                Slog.d("PHH", "Failed to poke sec/tsp/cmd", t);
+                             }
+                             try {
+                                 java.io.File inputEnabled =
+@@ -1041,7 +1043,7 @@ final class LocalDisplayAdapter extends DisplayAdapter {
+                                     fos.close();
+                                 }
+                             } catch (Throwable t) {
+-                                Log.d("PHH", "Failed to re-enable tsp input", t);
++                                Slog.d("PHH", "Failed to re-enable tsp input", t);
+                             }
+                         }
+ 
+-- 
+2.43.0
+
