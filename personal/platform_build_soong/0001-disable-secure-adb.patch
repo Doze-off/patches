@@ -1,0 +1,25 @@
+From 98b37dd452c0da9e71b7639e1ac6f84c40d5ac30 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sat, 5 Dec 2026 21:10:01 +0000
+Subject: [PATCH] disable secure adb
+
+---
+ scripts/gen_build_prop.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/gen_build_prop.py b/scripts/gen_build_prop.py
+index 643df50..7eccbd2 100644
+--- a/scripts/gen_build_prop.py
++++ b/scripts/gen_build_prop.py
+@@ -378,7 +378,7 @@ def append_additional_system_props(args):
+ 
+     if config["BuildVariant"] == "user":
+       # Disable debugging in plain user builds.
+-      props.append("ro.adb.secure=1")
++      props.append("ro.adb.secure=0")
+       enable_target_debugging = False
+       enable_dalvik_lock_contention_logging = False
+     else:
+-- 
+2.43.0
+
