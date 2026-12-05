@@ -1,0 +1,76 @@
+From 5b567540c3af238203df4cfa1dada3cc07dbce4b Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Sat, 5 Dec 2026 21:24:38 +0000
+Subject: [PATCH] replace velvet apk and add gmscore for old devices
+
+---
+ common/Android.bp                                  | 14 +++++++++++++-
+ common/common-vendor.mk                            |  2 +-
+ .../proprietary/product/priv-app/Velvet/Velvet.apk |  4 ++--
+ 3 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/common/Android.bp b/common/Android.bp
+index c50296e..0d207b2 100644
+--- a/common/Android.bp
++++ b/common/Android.bp
+@@ -782,7 +782,7 @@ android_app_import {
+     overrides: [
+         "QuickSearchBox",
+     ],
+-    preprocessed: true,
++    preprocessed: false,
+     presigned: true,
+     dex_preopt: {
+         enabled: false,
+@@ -791,6 +791,18 @@ android_app_import {
+     product_specific: true,
+ }
+ 
++android_app_import {
++    name: "GmsCore",
++    owner: "pixel/gms",
++    apk: "proprietary/product/priv-app/GmsCore/GmsCore.apk",
++    preprocessed: true,
++    presigned: true,
++    dex_preopt: { enabled: false, },
++    privileged: true,
++    product_specific: true,
++}
++
++
+ android_app_import {
+     name: "WellbeingPrebuilt",
+     owner: "pixel/gms",
+diff --git a/common/common-vendor.mk b/common/common-vendor.mk
+index fc513b9..949f553 100644
+--- a/common/common-vendor.mk
++++ b/common/common-vendor.mk
+@@ -130,7 +130,6 @@ PRODUCT_PACKAGES += \
+     Chrome-Stub \
+     DevicePolicyPrebuilt-v10572820 \
+     GoogleContacts \
+-    GoogleTTS \
+     LatinIMEGooglePrebuilt \
+     LocationHistoryPrebuilt \
+     MarkupGoogle_v2 \
+@@ -164,6 +163,7 @@ PRODUCT_PACKAGES += \
+     SetupWizardPrebuilt_versioned \
+     TurboPrebuilt \
+     Velvet \
++    GmsCore \
+     WellbeingPrebuilt \
+     EmergencyInfoGoogleNoUi \
+     Flipendo \
+diff --git a/common/proprietary/product/priv-app/Velvet/Velvet.apk b/common/proprietary/product/priv-app/Velvet/Velvet.apk
+index 58927ce..9efdd6f 100644
+--- a/common/proprietary/product/priv-app/Velvet/Velvet.apk
++++ b/common/proprietary/product/priv-app/Velvet/Velvet.apk
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:de5e6faf7c3650cbd933368280f38a57a40fa3589eded0d28dc84c21deafb7d7
+-size 366478094
++oid sha256:92e721e358f4622967f7a0a11296e2b3c76746829f6a51a5b5b53308eb33bb7a
++size 740236
+-- 
+2.43.0
+
