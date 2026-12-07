@@ -1,0 +1,60 @@
+From a722df9f8077987a8e63499ae11437b63f81e112 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Mon, 7 Dec 2026 16:35:38 +0000
+Subject: [PATCH 14/14] add pixelOS product
+
+---
+ pixel.mk       | 15 +++++++++++++++
+ pixelos_gsi.mk | 18 ++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pixel.mk
+ create mode 100644 pixelos_gsi.mk
+
+diff --git a/pixel.mk b/pixel.mk
+new file mode 100644
+index 0000000..0295c1f
+--- /dev/null
++++ b/pixel.mk
+@@ -0,0 +1,15 @@
++$(call inherit-product, vendor/lineage/config/common.mk)
++$(call inherit-product, vendor/custom/config/common.mk)
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigSoong.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigLineage.mk)
++$(call inherit-product, device/lineage/sepolicy/common/sepolicy.mk)
++-include vendor/lineage/build/core/config.mk
++
++TARGET_BOOT_ANIMATION_RES := 720
++TARGET_DISABLE_EPPE := true
++
++TARGET_SUPPORTS_QUICK_TAP := true
++WITH_PIXEL_LAUNCHER := true
++TARGET_DEFAULT_PIXEL_LAUNCHER := false
++
+diff --git a/pixelos_gsi.mk b/pixelos_gsi.mk
+new file mode 100644
+index 0000000..fe0002e
+--- /dev/null
++++ b/pixelos_gsi.mk
+@@ -0,0 +1,18 @@
++TARGET_GAPPS_ARCH := arm64
++include build/make/target/product/aosp_arm64.mk
++$(call inherit-product, device/phh/treble/base.mk)
++$(call inherit-product, device/phh/treble/pixel.mk)
++
++PRODUCT_NAME := pixelos_gsi
++PRODUCT_DEVICE := tdgsi_arm64_ab
++PRODUCT_BRAND := google
++PRODUCT_SYSTEM_BRAND := google
++PRODUCT_MANUFACTURER := google
++PRODUCT_SYSTEM_MANUFACTURER := google
++
++PRODUCT_MODEL := PixelOS GSI TrebleDroid
++LINEAGE_BUILD := GSI-Dozeoff
++
++# Overwrite the inherited "emulator" characteristics
++PRODUCT_CHARACTERISTICS := device
++WITH_GMS := true
+-- 
+2.43.0
+

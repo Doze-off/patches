@@ -1,0 +1,25 @@
+From 0e1a13ce76caa8dcf1a78dd199dea7eb3a9c79dc Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Mon, 7 Dec 2026 16:34:13 +0000
+Subject: [PATCH 2/2] remove calendar
+
+Change-Id: I8bc3116f68a4b1d4081711103c573315291a5aef
+---
+ target/product/gsi/Android.bp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/target/product/gsi/Android.bp b/target/product/gsi/Android.bp
+index 9dbfae1..36d3a9f 100644
+--- a/target/product/gsi/Android.bp
++++ b/target/product/gsi/Android.bp
+@@ -245,7 +245,6 @@ android_system_image {
+         "preinstalled-packages-platform-telephony-system-ext.xml",
+ 
+         // handheld_product
+-        "Calendar",
+         "Contacts",
+         "DeskClock",
+         "Gallery2",
+-- 
+2.43.0
+
