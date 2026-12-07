@@ -1,0 +1,68 @@
+From 2db926f27ef3ceabf3a78de86e45199696e2062c Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Mon, 7 Dec 2026 22:16:10 +0000
+Subject: [PATCH 15/15] add risingos product
+
+---
+ rising.mk     | 21 +++++++++++++++++++++
+ rising_gsi.mk | 20 ++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 rising.mk
+ create mode 100644 rising_gsi.mk
+
+diff --git a/rising.mk b/rising.mk
+new file mode 100644
+index 0000000..b3ed130
+--- /dev/null
++++ b/rising.mk
+@@ -0,0 +1,21 @@
++$(call inherit-product, vendor/lineage/config/common.mk)
++$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigSoong.mk)
++$(call inherit-product, vendor/lineage/config/BoardConfigLineage.mk)
++$(call inherit-product, device/lineage/sepolicy/common/sepolicy.mk)
++-include vendor/lineage/build/core/config.mk
++
++TARGET_BOOT_ANIMATION_RES := 720
++TARGET_SHIPS_FULL_GAPPS := false
++TARGET_HAS_UDFPS := false
++BYPASS_CHARGE_SUPPORTED := false
++TARGET_DISABLE_EPPE := true
++
++PRODUCT_BUILD_PROP_OVERRIDES += \
++    RisingMaintainer=Doze-off
++
++RISING_MAINTAINER := Doze-off
++
++INFINITY_MAINTAINER := Doze-off
++INFINITY_BUILD_TYPE := OFFICIAL
++
+diff --git a/rising_gsi.mk b/rising_gsi.mk
+new file mode 100644
+index 0000000..652c55a
+--- /dev/null
++++ b/rising_gsi.mk
+@@ -0,0 +1,20 @@
++TARGET_GAPPS_ARCH := arm64
++include build/make/target/product/aosp_arm64.mk
++$(call inherit-product, device/phh/treble/base.mk)
++$(call inherit-product, device/phh/treble/rising.mk)
++
++PRODUCT_NAME := rising_gsi
++PRODUCT_DEVICE := tdgsi_arm64_ab
++PRODUCT_BRAND := google
++PRODUCT_SYSTEM_BRAND := google
++PRODUCT_MANUFACTURER := google
++PRODUCT_SYSTEM_MANUFACTURER := google
++
++PRODUCT_MODEL := Rising-Revived GSI TrebleDroid
++LINEAGE_BUILD := GSI-Dozeoff
++
++# Overwrite the inherited "emulator" characteristics
++PRODUCT_CHARACTERISTICS := device
++WITH_GMS := false
++TARGET_USES_MINI_GAPPS := true
++
+-- 
+2.43.0
+
