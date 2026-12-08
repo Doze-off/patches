@@ -1,0 +1,39 @@
+From d9c4e95878b4c3007cd12f20b19a8dfcf05d4332 Mon Sep 17 00:00:00 2001
+From: doze-off <viniciussadxxx@gmail.com>
+Date: Tue, 8 Dec 2026 03:45:22 +0000
+Subject: [PATCH 9/9] telephony: Do not restrict LTE for unset POWER allowed 
+ network types and  Do not restrict LTE for unset ENABLE_2G  allowed network
+ types
+
+---
+ src/java/com/android/internal/telephony/Phone.java | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/src/java/com/android/internal/telephony/Phone.java b/src/java/com/android/internal/telephony/Phone.java
+index 80dee28..01ff752 100644
+--- a/src/java/com/android/internal/telephony/Phone.java
++++ b/src/java/com/android/internal/telephony/Phone.java
+@@ -2370,8 +2370,18 @@ public abstract class Phone extends Handler implements PhoneInternalInterface {
+     public @TelephonyManager.NetworkTypeBitMask long getAllowedNetworkTypes(
+             @TelephonyManager.AllowedNetworkTypesReason int reason) {
+         long allowedNetworkTypes;
+-        long defaultAllowedNetworkTypes = RadioAccessFamily.getRafFromNetworkType(
+-                RILConstants.PREFERRED_NETWORK_MODE);
++        long defaultAllowedNetworkTypes;
++
++        if (reason == TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_POWER
++                || reason == TelephonyManager.ALLOWED_NETWORK_TYPES_REASON_ENABLE_2G) {
++            // POWER and ENABLE_2G are restriction reasons. If they have not been
++            // explicitly configured, they must not restrict any radio access
++            // technology, including LTE/LTE_CA.
++            defaultAllowedNetworkTypes = TelephonyManager.getAllNetworkTypesBitmask();
++        } else {
++            defaultAllowedNetworkTypes = RadioAccessFamily.getRafFromNetworkType(
++                    RILConstants.PREFERRED_NETWORK_MODE);
++        }
+ 
+         if (!TelephonyManager.isValidAllowedNetworkTypesReason(reason)) {
+             throw new IllegalArgumentException("AllowedNetworkTypes NumberFormat exception");
+-- 
+2.43.0
+
